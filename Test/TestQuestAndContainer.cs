@@ -69,7 +69,7 @@ namespace nterrautils
 
         void GetVoodooDoll(Player player, ModularQuestStepData StepData)
         {
-            Item.NewItem(Item.GetSource_None(), player.Center, Vector2.Zero, ItemID.GuideVoodooDoll);
+            Item.NewItem(MainMod.GetDefaultItemEntity(), player.Center, Vector2.Zero, ItemID.GuideVoodooDoll);   
         }
 
         void PlayCreditsIfPossible(Player player, ModularQuestStepData StepData)

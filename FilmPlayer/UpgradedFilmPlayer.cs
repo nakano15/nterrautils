@@ -15,7 +15,7 @@ namespace nterrautils.FilmPlayer
         public static void Update(GameTime gameTime)
         {
             if (PlayedMovie == null) return;
-            if (Main.hasFocus && !Main.gamePaused && !PlayedMovie.OnUpdate(gameTime))
+            if (FocusHelper.AllowGameplayInputs/* tModPorter Suggestion: Also consider FocusHelper.AllowUIInputs, FocusHelper.UpdateVisualEffects, or others */ && !Main.gamePaused && !PlayedMovie.OnUpdate(gameTime))
             {
                 PlayedMovie.OnEnd();
                 PlayedMovie = null;

@@ -62,7 +62,7 @@ namespace nterrautils
 
         }
 
-        public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, QuestData data)
+        public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPC.Spawner spawnInfo, QuestData data)
         {
             
         }

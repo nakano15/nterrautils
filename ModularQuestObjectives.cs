@@ -577,7 +577,7 @@ namespace nterrautils.QuestObjectives
             Spawns.Add(new KeyValuePair<int, float>(MobID, Chance));
         }
 
-        public override void ModifySpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, ModularQuestBase.ObjectiveData data)
+        public override void ModifySpawnPool(IDictionary<int, float> pool, NPC.Spawner spawnInfo, ModularQuestBase.ObjectiveData data)
         {
             if (ReplaceSpawns)
             {

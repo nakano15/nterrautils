@@ -24,11 +24,11 @@ namespace nterrautils
             }
         }
 
-        public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
+        public override void EditSpawnPool(IDictionary<int, float> pool, NPC.Spawner spawner)
         {
-            foreach (QuestData q in PlayerMod.GetPlayerActiveQuests(spawnInfo.Player))
+            foreach (QuestData q in PlayerMod.GetPlayerActiveQuests(spawner.Player))
             {
-                q.Base.ModifySpawnPool(pool, spawnInfo, q);
+                q.Base.ModifySpawnPool(pool, spawner, q);
             }
         }
 

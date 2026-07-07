@@ -205,7 +205,7 @@ namespace nterrautils
             Base.OnMobKill(killedNpc, Data);
         }
 
-        public override void ModifySpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, QuestData data)
+        public override void ModifySpawnPool(IDictionary<int, float> pool, NPC.Spawner spawnInfo, QuestData data)
         {
             if (!data.IsActive) return;
             ModularQuestStepData Data = GetCurrentStepData(data);
@@ -284,13 +284,13 @@ namespace nterrautils
         {
             GetCoinReward(Coins, out int p, out int g, out int s, out int c);
             Vector2 SpawnPos = player.Center;
-            if (p > 0) Item.NewItem(Item.GetSource_None(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.PlatinumCoin, p, noGrabDelay: true);
-            if (g > 0) Item.NewItem(Item.GetSource_None(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.GoldCoin, g, noGrabDelay: true);
-            if (s > 0) Item.NewItem(Item.GetSource_None(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.SilverCoin, s, noGrabDelay: true);
-            if (c > 0) Item.NewItem(Item.GetSource_None(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.CopperCoin, c, noGrabDelay: true);
+            if (p > 0) Item.NewItem(MainMod.GetDefaultItemEntity(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.PlatinumCoin, p, noGrabDelay: true);
+            if (g > 0) Item.NewItem(MainMod.GetDefaultItemEntity(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.GoldCoin, g, noGrabDelay: true);
+            if (s > 0) Item.NewItem(MainMod.GetDefaultItemEntity(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.SilverCoin, s, noGrabDelay: true);
+            if (c > 0) Item.NewItem(MainMod.GetDefaultItemEntity(), SpawnPos, Vector2.Zero, Terraria.ID.ItemID.CopperCoin, c, noGrabDelay: true);
             foreach (Item i in Rewards)
             {
-                Item.NewItem(Item.GetSource_None(), SpawnPos, Vector2.Zero, i.type, i.stack, true, i.prefix, true);
+                Item.NewItem(MainMod.GetDefaultItemEntity(), SpawnPos, Vector2.Zero, i.type, i.stack, true, i.prefix, true);
             }
             nterrautils.MainMod.TriggerExpRewardHooks(player, ExpReward.Level, ExpReward.Percentage);
         }
@@ -605,7 +605,7 @@ namespace nterrautils
                 }
             }
 
-            public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, ModularQuestStepData data)
+            public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPC.Spawner spawnInfo, ModularQuestStepData data)
             {
                 for(int o = 0; o < Objectives.Count; o++)
                 {
@@ -734,7 +734,7 @@ namespace nterrautils
 
             }
 
-            public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, ObjectiveData data)
+            public virtual void ModifySpawnPool(IDictionary<int, float> pool, NPC.Spawner spawnInfo, ObjectiveData data)
             {
                 
             }

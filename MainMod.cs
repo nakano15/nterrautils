@@ -87,5 +87,11 @@ namespace nterrautils
 				hook(player, Level, Percentage);
 			}
 		}
+
+		internal static Terraria.DataStructures.IEntitySource GetDefaultItemEntity()
+		{
+			return new Terraria.DataStructures.EntitySource_Misc("");
+
+        }
     }
 }
